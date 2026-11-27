@@ -19,11 +19,14 @@
 </head>
 <body>
 <iframe id="app" title="RG Reparaciones"
-  src="https://script.google.com/macros/s/AKfycbz9j5h-Sr_iKxRxvBuRHhKe47-uyRRUy7Vmpmu88P0BcB1sOSKpQlgmu8Qd33dcFYbfwA/exec"
   allow="camera; clipboard-read; clipboard-write; fullscreen"></iframe>
 <div id="splash"><img src="logo.png" alt="RG"><div id="msg">Cargando…</div>
   <div id="offline">Sin conexión. La app necesita internet para leer y guardar en la hoja.</div></div>
 <script>
+  // Carga la app; si el enlace trae ?aprobar=..., abre la página de autorizar acceso dentro de la misma página.
+  const EXEC='https://script.google.com/macros/s/AKfycbz9j5h-Sr_iKxRxvBuRHhKe47-uyRRUy7Vmpmu88P0BcB1sOSKpQlgmu8Qd33dcFYbfwA/exec';
+  const apr=new URLSearchParams(location.search).get('aprobar');
+  document.getElementById('app').src=apr?EXEC+'?aprobar='+encodeURIComponent(apr):EXEC;
   const splash=document.getElementById('splash');
   document.getElementById('app').addEventListener('load',()=>splash.classList.add('hide'));
   if(!navigator.onLine){document.getElementById('msg').style.display='none';document.getElementById('offline').style.display='block';}
