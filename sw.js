@@ -1,6 +1,6 @@
 // Service worker mínimo: guarda la "carcasa" (página, logo, iconos) para que abra rápido.
 // Los datos siempre vienen en vivo de Apps Script / Google Sheets.
-const CACHE = 'rg-shell-v2';
+const CACHE = 'rg-shell-v3';
 const SHELL = ['./', 'index.html', 'manifest.json', 'logo.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
