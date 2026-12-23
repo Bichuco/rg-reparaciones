@@ -31,6 +31,18 @@
   document.getElementById('app').addEventListener('load',()=>splash.classList.add('hide'));
   if(!navigator.onLine){document.getElementById('msg').style.display='none';document.getElementById('offline').style.display='block';}
   if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+  // iPhone/iPad borran lo que la app guarda dentro de la página de Google; esta página (GitHub) guarda
+  // la llave del móvil y el correo para que no pida código cada vez.
+  addEventListener('message',e=>{
+    if(!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)||!e.data||typeof e.data!=='object')return;
+    try{
+      if(e.data.rg==='get'){e.source.postMessage({rg:'kv',dev:localStorage.getItem('rg_dev')||'',mail:localStorage.getItem('rg_mail')||''},e.origin);}
+      else if(e.data.rg==='set'){
+        if('dev' in e.data){e.data.dev?localStorage.setItem('rg_dev',String(e.data.dev)):localStorage.removeItem('rg_dev');}
+        if(e.data.mail)localStorage.setItem('rg_mail',String(e.data.mail));
+      }
+    }catch(x){}
+  });
 </script>
 </body>
 </html>
